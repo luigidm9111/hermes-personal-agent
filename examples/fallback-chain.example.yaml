@@ -1,0 +1,15 @@
+# ILLUSTRATIVE ONLY – invented names and values, not a real Hermes schema.
+# Adapt to the configuration format documented by your Hermes version.
+model_chain:
+  - name: primary-subscription      # flat-cost, preferred
+    provider: provider-a
+    on_failure: [quota_exhausted, rate_limited, unavailable]
+  - name: secondary-subscription    # different vendor, flat-cost
+    provider: provider-b
+    on_failure: [quota_exhausted, rate_limited, unavailable]
+  - name: pay-per-use               # last resort
+    provider: provider-c
+    requires_gate: true             # never used without explicit approval
+spend_gate:
+  monthly_cap_usd: 25               # example value
+  on_exceed: halt_and_ask_owner

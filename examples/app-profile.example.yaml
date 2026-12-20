@@ -1,0 +1,9 @@
+# ILLUSTRATIVE ONLY – one profile per application.
+profile: my-app
+system_prompt: "You are the assistant of My App. Stay within the app domain."
+memory: isolated                    # not shared with other profiles
+skills: [my-app-domain-skill]
+api:
+  bind: 127.0.0.1                   # loopback only
+  port: 18080                       # example port
+  auth: api_key_from_env            # read from an env var, never committed
